@@ -124,6 +124,16 @@ describe('CompaniesPage', () => {
     expect(screen.getByText('No companies match.')).toBeInTheDocument()
   })
 
+  it('opens the create-company drawer from the New company button', async () => {
+    const { user } = await renderPage()
+
+    await user.click(screen.getByRole('button', { name: 'New company' }))
+
+    expect(await screen.findByRole('dialog')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'New company' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Name')).toHaveValue('')
+  })
+
   it('combines the status filter with the search', async () => {
     const { user, searchBox, statusFilters, row } = await renderPage()
 
