@@ -38,8 +38,8 @@ Settle the questions that change the data model, and get access to the external 
 - [x] 1.1 Init the repo with a `.gitignore` and `.env.example` (`VITE_API_URL`).
 - [x] 1.2 Scaffold Vite + React + TypeScript, Tailwind, shadcn/ui init.
 - [ ] 1.3 Call the backend's health endpoint for real: on the starter page, fetch `GET ${VITE_API_URL}/health` and show the result on screen ("Backend connected" with the response body, or the error message and URL it tried). This confirms the frontend reaches the running backend, including CORS and the env var. It can later become a small connection indicator in the app shell.
-- [ ] 1.4 Add React Router with an app shell (nav) and placeholder routes: Today, Week, Companies, Contacts.
-- [ ] 1.5 Add TanStack Query and a typed API client wrapper, with types generated from the backend's OpenAPI spec. The wrapper uses `credentials: "include"` and uses the same session cookie as the auth client (no custom CSRF header is needed with Better Auth).
+- [x] 1.4 Add React Router with an app shell (nav) and placeholder routes: Today, Week, Companies, Contacts.
+- [x] 1.5 Add TanStack Query and a typed API client wrapper, with types generated from the backend's OpenAPI spec. The wrapper uses `credentials: "include"` and uses the same session cookie as the auth client (no custom CSRF header is needed with Better Auth).
 
 **Needs from backend:** `/health` and `/openapi.json` (BE Phase 1).
 **Done when:** the page shows "Backend connected" from the real `/health` response, and the shell runs locally with routing, the query client, and generated API types.
@@ -53,16 +53,16 @@ Backend only. Nothing to build in the frontend. See `backend-implementation-plan
 The backend runs Better Auth (mounted at `/api/auth/*`), and the frontend uses the Better Auth React client (`better-auth/react`). The browser just keeps the session cookie.
 
 - [ ] 3.1 Login page with email and password, calling `authClient.signIn.email`. Show a clear error for wrong credentials and for rate limiting (`X-Retry-After`).
-- [ ] 3.2 Session state from `authClient.useSession()`, with a protected-route wrapper that redirects to login.
-- [ ] 3.3 Logout button calling `authClient.signOut()`.
-- [ ] 3.4 Handle expired or deleted sessions with a redirect to login that remembers the page to return to. The per-request 401 hook is added with the API wrapper in 1.5.
+- [x] 3.2 Session state from `authClient.useSession()`, with a protected-route wrapper that redirects to login.
+- [x] 3.3 Logout button calling `authClient.signOut()`.
+- [x] 3.4 Handle expired or deleted sessions with a redirect to login that remembers the page to return to. The per-request 401 hook is added with the API wrapper in 1.5.
 
 **Needs from backend:** `/api/auth/sign-in/email`, `/api/auth/get-session`, `/api/auth/sign-out`, `requireAuth` on data routes, CORS with credentials for the frontend origin, `trustedOrigins` (BE Phase 3). The admin user comes from `npm run seed:admin` in the backend.
 **Done when:** you can log in, reach a protected page, stay logged in after a refresh, log out, and the API refuses everything else.
 
 ## Phase 4: Companies and contacts CRUD
 
-- [ ] 4.1 Companies list with status filter and search.
+- [x] 4.1 Companies list with status filter and search.
 - [ ] 4.2 Company detail page with its contacts. (Company details done; contacts pending a backend endpoint.)
 - [ ] 4.3 Forms to create and edit companies and contacts, with delete confirmation.
 - [ ] 4.4 Archive action with a confirmation that explains the cascade.
